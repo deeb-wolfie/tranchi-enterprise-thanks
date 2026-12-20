@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>You're Booked | Tranchi Enterprise</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@500,600,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0F1A;--bg-2:#0E1524;--card:#121B2D;--card-2:#172238;
+  --line:rgba(255,255,255,.08);--line-2:rgba(255,255,255,.14);
+  --text:#F4F1EA;--muted:#97A3B8;--faint:#6B7891;
+  --gold:#D9B24C;--gold-2:#EBCF72;--gold-d:#B8902B;
+  --g:linear-gradient(135deg,#B8902B,#EBCF72 50%,#B8902B);
+  --green:#3DD68C;--blue:#5B8CFF;--purple:#C79BFF;--red:#FF6B6B;--orange:#FFB86B;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;line-height:1.55;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:'General Sans','DM Sans',sans-serif;letter-spacing:-0.025em}
+a{color:inherit;text-decoration:none}
+.mono{font-family:'JetBrains Mono',monospace}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+.narrow{max-width:760px;margin:0 auto}
+section{padding:64px 0}
+.label{font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold-2);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+h2{font-size:32px;line-height:1.12;margin-bottom:10px}
+.lead{color:var(--muted);font-size:16px;margin-bottom:26px;max-width:600px}
+.center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}.center .label{justify-content:center}
+.btn{display:inline-block;background:var(--g);color:#0A0F1A;font-weight:700;font-size:15px;padding:14px 24px;border-radius:999px}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line-2)}
+svg.i{width:20px;height:20px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sample{font-size:11px;color:var(--faint);text-align:center;margin-top:10px}
+
+/* NAV */
+.nav{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;background:rgba(10,15,26,.82);backdrop-filter:blur(12px)}
+.logo{font-size:17px;font-weight:700;letter-spacing:1px;display:flex;align-items:center;gap:8px}
+.logo i{width:13px;height:13px;border-radius:4px;background:var(--g);display:inline-block}
+.logo small{font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;letter-spacing:1.2px;color:var(--muted);text-transform:uppercase;margin-left:4px}
+.nav a.res{font-size:13px;color:var(--muted)}
+
+/* HERO */
+.hero{text-align:center;padding:52px 0 0;position:relative}
+.hero:before{content:"";position:absolute;left:50%;top:-140px;transform:translateX(-50%);width:1000px;height:520px;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,rgba(235,207,114,.24),rgba(122,63,209,.14) 45%,rgba(10,15,26,0) 70%);pointer-events:none}
+.steps{display:flex;justify-content:center;gap:6px;margin-bottom:24px;position:relative;flex-wrap:wrap}
+.steps span{font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--muted)}
+.steps span.done{color:var(--green);border-color:rgba(61,214,140,.35);background:rgba(61,214,140,.08)}
+.steps span.now{color:#0A0F1A;background:var(--g);border-color:transparent}
+.hero h1{font-size:48px;line-height:1.04;margin-bottom:12px;position:relative}
+.hero h1 .gold{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{color:var(--muted);font-size:17px;max-width:540px;margin:0 auto;position:relative}
+.callcard{position:relative;margin:24px auto 0;max-width:460px;background:var(--card);border:1px solid rgba(235,207,114,.35);border-radius:18px;padding:16px 18px;text-align:left;display:flex;gap:14px;align-items:center}
+.callcard .ic{flex:0 0 46px;height:46px;border-radius:12px;background:rgba(235,207,114,.12);display:flex;align-items:center;justify-content:center;color:var(--gold-2)}
+.callcard b{display:block;font-size:16px}
+.callcard span{font-size:13px;color:var(--muted)}
+
+/* HUB CONSOLE */
+.console{position:relative;margin:40px auto 0;background:rgba(18,27,45,.94);border:1px solid var(--line-2);border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(235,207,114,.06);text-align:left;overflow:hidden}
+.c-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.12)}
+.c-brand{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
+.c-brand em{font-style:normal;width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#5B8CFF,#C79BFF);display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff}
+.c-tabs{display:flex;gap:4px}
+.c-tabs span{font-size:11px;color:var(--muted);padding:5px 10px;border-radius:7px}
+.c-tabs span.on{background:rgba(255,255,255,.07);color:var(--text)}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:700;color:var(--green);letter-spacing:1px;text-transform:uppercase}
+.live:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(61,214,140,.18);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.35}}
+.c-body{display:grid;grid-template-columns:1.45fr 1fr}
+.mapbox{position:relative;border-right:1px solid var(--line);background:#0C1322}
+.mapbox svg{display:block;width:100%;height:auto}
+.mapfilters{position:absolute;left:12px;top:12px;display:flex;gap:6px;flex-wrap:wrap}
+.mapfilters span{font-size:10px;font-weight:700;padding:4px 9px;border-radius:999px;background:rgba(10,15,26,.85);border:1px solid var(--line-2);color:var(--muted)}
+.mapfilters span.on{color:#0A0F1A;background:var(--gold-2);border-color:transparent}
+.maplegend{position:absolute;left:12px;bottom:12px;display:flex;gap:10px;flex-wrap:wrap;font-size:10px;color:var(--muted);background:rgba(10,15,26,.85);border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+.maplegend b{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:1px}
+.pulse{animation:pl 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pl{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+.side{padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.side h4{font-size:10px;color:var(--muted);letter-spacing:1.2px;text-transform:uppercase}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpis div{background:var(--bg-2);border:1px solid var(--line);border-radius:10px;padding:8px}
+.kpis b{display:block;font-family:'JetBrains Mono',monospace;font-size:18px;color:var(--text)}
+.kpis span{font-size:10px;color:var(--muted);line-height:1.2;display:block}
+.feed{display:flex;flex-direction:column;gap:0;min-height:196px}
+.row{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line);font-size:12px;animation:in .5s ease}
+.row:last-child{border:none}
+@keyframes in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.row .t{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--faint);flex:0 0 34px;padding-top:2px}
+.tag{flex:0 0 auto;font-size:9px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:3px 7px;border-radius:6px}
+.tag.s{color:var(--blue);background:rgba(91,140,255,.13)}
+.tag.r{color:var(--gold-2);background:rgba(235,207,114,.13)}
+.tag.k{color:var(--purple);background:rgba(199,155,255,.13)}
+.tag.o{color:var(--green);background:rgba(61,214,140,.13)}
+.row .m{color:var(--text);opacity:.92}
+.chat{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg-2)}
+.chat .who{font-size:10px;color:var(--muted);margin-bottom:6px;display:flex;justify-content:space-between}
+.bub{font-size:12px;padding:7px 10px;border-radius:12px 12px 12px 4px;background:rgba(255,255,255,.07);max-width:88%;margin-bottom:6px}
+.bub.me{background:rgba(91,140,255,.2);border-radius:12px 12px 4px 12px;margin-left:auto}
+.typing{display:inline-flex;gap:3px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.07)}
+.typing i{width:5px;height:5px;border-radius:50%;background:var(--muted);animation:ty 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes ty{30%{transform:translateY(-3px);opacity:1}0%,60%,100%{opacity:.4;transform:none}}
+
+/* TOUR TABS */
+.tour-tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
+.tour-tabs button{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:10px 16px;border-radius:999px;border:1px solid var(--line-2);color:var(--muted);background:var(--card)}
+.tour-tabs button.on{color:#0A0F1A;background:var(--g);border-color:transparent}
+.tour-tabs button:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px}
+.panel{display:none;grid-template-columns:1fr 1fr;gap:28px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px}
+.panel.on{display:grid;animation:in .4s ease}
+.panel h3{font-size:24px;margin-bottom:8px}
+.panel p{color:var(--muted);font-size:15px}
+.panel ul{list-style:none;margin-top:14px;display:grid;gap:8px}
+.panel li{display:flex;gap:10px;font-size:14px;align-items:flex-start}
+.panel li svg{color:var(--green);margin-top:2px}
+.screen{background:var(--bg-2);border:1px solid var(--line-2);border-radius:16px;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.screen .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:12px;color:var(--muted)}
+.lead-card .addr{font-weight:700;font-size:16px;font-family:'General Sans','DM Sans',sans-serif}
+.lead-card .meta{font-size:12px;color:var(--muted);margin-bottom:12px}
+.checks{display:grid;gap:7px}
+.checks div{display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:8px 10px;border-radius:9px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.checks span{display:flex;align-items:center;gap:8px}
+.st{font-size:9px;font-weight:800;letter-spacing:.8px;padding:2px 7px;border-radius:5px}
+.st.live2{color:var(--green);background:rgba(61,214,140,.13)}
+.st.part{color:var(--orange);background:rgba(255,184,107,.13)}
+.st.est{color:var(--blue);background:rgba(91,140,255,.13)}
+.meter{margin-top:12px}
+.meter .bar{height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.meter .bar i{display:block;height:100%;width:0;background:var(--g);border-radius:99px;transition:width 1.2s ease}
+.meter .lbl{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:5px}
+.seq{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.seq span{font-size:10px;font-weight:700;padding:4px 8px;border-radius:6px;background:rgba(255,255,255,.05);color:var(--muted)}
+.seq span.done{color:var(--green);background:rgba(61,214,140,.1)}
+.opp{background:linear-gradient(180deg,rgba(235,207,114,.10),rgba(235,207,114,.02));border:1px solid rgba(235,207,114,.35);border-radius:14px;padding:14px}
+.opp .k{font-size:10px;font-weight:800;letter-spacing:1px;color:var(--gold-2);text-transform:uppercase}
+.opp h5{font-size:16px;margin:6px 0 2px;font-family:'General Sans','DM Sans',sans-serif}
+.opp .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.opp .grid div{background:rgba(10,15,26,.5);border-radius:9px;padding:8px}
+.opp .grid b{display:block;font-family:'JetBrains Mono',monospace;font-size:14px}
+.opp .grid span{font-size:10px;color:var(--muted)}
+.opp .go{display:flex;gap:8px}
+.opp .go span{flex:1;text-align:center;font-size:12px;font-weight:700;padding:8px;border-radius:9px;background:rgba(255,255,255,.07)}
+.opp .go span:first-child{background:var(--g);color:#0A0F1A}
+.buyers{margin-top:10px;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.av{display:flex}.av i{width:22px;height:22px;border-radius:50%;border:2px solid var(--bg-2);margin-left:-6px;background:linear-gradient(135deg,#3DD68C,#5B8CFF)}
+.av i:first-child{margin-left:0}.av i:nth-child(2){background:linear-gradient(135deg,#EBCF72,#D98A2B)}.av i:nth-child(3){background:linear-gradient(135deg,#C79BFF,#5B8CFF)}
+
+/* SIGNALS */
+.signals{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sig{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;transition:border-color .2s,transform .2s}
+.sig:hover{border-color:rgba(235,207,114,.4);transform:translateY(-2px)}
+.sig .ic{flex:0 0 40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:rgba(235,207,114,.1);color:var(--gold-2)}
+.sig b{font-size:14px;display:block}
+.sig span{font-size:12px;color:var(--muted)}
+
+/* PREP */
+.check{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.check li:last-child{grid-column:1/-1}
+.check label{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;transition:border-color .2s;height:100%}
+.check .ic{flex:0 0 40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:rgba(91,140,255,.12);color:var(--blue)}
+.check input{appearance:none;flex:0 0 22px;height:22px;border-radius:7px;border:1.5px solid var(--line-2);display:grid;place-items:center;cursor:pointer;margin-left:auto}
+.check input:checked{background:var(--g);border-color:transparent}
+.check input:checked:after{content:"";width:6px;height:11px;border:solid #0A0F1A;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.check label:has(input:checked){border-color:rgba(235,207,114,.45)}
+.check b{display:block;font-size:15px}
+.check span{font-size:13px;color:var(--muted)}
+.prog{margin-top:16px;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted)}
+.prog .bar{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--g);transition:width .4s}
+.prog b{color:var(--gold-2)}
+.tip{margin-top:16px;display:flex;gap:12px;align-items:flex-start;background:rgba(235,207,114,.07);border:1px dashed rgba(235,207,114,.35);border-radius:14px;padding:14px 16px;font-size:14px}
+.tip svg{color:var(--gold-2);margin-top:2px}
+
+/* CALL FLOW */
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;position:relative}
+.flow>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;position:relative}
+.flow .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.flow .ic{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(235,207,114,.1);color:var(--gold-2)}
+.flow .n{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--faint)}
+.flow h3{font-size:18px;margin-bottom:4px}
+.flow p{font-size:13px;color:var(--muted)}
+
+/* SUPPORT */
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.team div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center}
+.team .ic{width:52px;height:52px;margin:0 auto 12px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(61,214,140,.1);color:var(--green)}
+.team b{display:block;font-size:16px;margin-bottom:2px}
+.team span{font-size:13px;color:var(--muted)}
+
+/* FAQ */
+.faq{display:grid;gap:10px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:16px 18px;font-weight:700;font-size:15px;display:flex;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary .q{flex:0 0 32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:rgba(235,207,114,.1);color:var(--gold-2)}
+summary:after{content:"+";margin-left:auto;font-size:20px;color:var(--gold-2);font-weight:500}
+details[open] summary:after{content:"–"}
+details .a{padding:0 18px 18px 62px;font-size:14px;color:var(--muted)}
+details .a p+p{margin-top:8px}
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fit ul{list-style:none;display:grid;gap:6px;font-size:13px}
+.fit li:before{content:"✓ ";color:var(--green);font-weight:700}
+.fit ul.no li:before{content:"✕ ";color:var(--red)}
+.fit h4{font-size:12px;color:var(--text);margin-bottom:6px}
+
+/* TRUST + END */
+.trust{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.trust span{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 16px}
+.trust span b{color:var(--gold-2)}
+.end{text-align:center;padding:64px 0 44px;position:relative}
+.end:before{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:900px;height:360px;border-radius:50%;background:radial-gradient(ellipse at 50% 100%,rgba(235,207,114,.16),rgba(122,63,209,.08) 45%,rgba(10,15,26,0) 70%);pointer-events:none}
+.end .row2{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px;position:relative}
+.fine{font-size:11px;color:var(--faint);text-align:center;max-width:580px;margin:28px auto 0;line-height:1.5;position:relative}
+
+/* ADD TO CALENDAR */
+.addcal{position:relative;margin:16px auto 0;max-width:760px;background:var(--card);border:1px solid var(--line-2);border-radius:22px;padding:24px;text-align:left;display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:start}
+.addcal .num{width:64px;height:64px;border-radius:18px;background:var(--g);color:#0A0F1A;font:700 30px 'General Sans','DM Sans',sans-serif;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(235,207,114,.2)}
+.addcal .eb{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold-2);margin-bottom:6px}
+.addcal h3{font-size:24px;margin-bottom:6px}
+.addcal p{color:var(--muted);font-size:15px}
+.addcal p b{color:var(--text)}
+.calbtns{grid-column:2/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:4px}
+.calbtns a{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 10px;border-radius:16px;background:var(--bg-2);border:1px solid var(--line-2);font-weight:700;font-size:14px;transition:border-color .2s,transform .2s}
+.calbtns a:hover{border-color:rgba(235,207,114,.5);transform:translateY(-2px)}
+.calbtns svg{width:34px;height:34px}
+.calbtns.off a{opacity:.4;pointer-events:none}
+.markdone{all:unset;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:10px 18px;border-radius:999px;border:1px solid var(--line-2);color:var(--text);white-space:nowrap}
+.markdone.done{background:rgba(61,214,140,.12);border-color:rgba(61,214,140,.4);color:var(--green)}
+.calnote{grid-column:2/-1;font-size:12px;color:var(--faint)}
+@media (max-width:640px){
+  .addcal{grid-template-columns:48px 1fr;padding:18px;gap:14px}
+  .addcal .num{width:48px;height:48px;font-size:22px;border-radius:14px}
+  .addcal h3{font-size:20px}
+  .markdone{grid-column:1/-1;justify-self:start}
+  .calbtns{grid-column:1/-1;grid-template-columns:1fr 1fr}
+  .calnote{grid-column:1/-1}
+}
+
+@media (max-width:820px){
+  .c-body{grid-template-columns:1fr}
+  .mapbox{border-right:none;border-bottom:1px solid var(--line)}
+  .panel{grid-template-columns:1fr;padding:20px}
+  .signals{grid-template-columns:1fr 1fr}
+  .c-tabs{display:none}
+}
+@media (max-width:640px){
+  section{padding:48px 0}
+  .hero h1{font-size:34px}
+  h2{font-size:26px}
+  .flow,.team,.fit,.check{grid-template-columns:1fr}
+  .signals{grid-template-columns:1fr}
+  .nav a.res{display:none}
+  .tour-tabs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:4px;scrollbar-width:none}
+  .tour-tabs button{flex:0 0 auto}
+  details .a{padding-left:18px}
+  .maplegend{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ICONS -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+  <symbol id="i-gavel" viewBox="0 0 24 24"><path d="m14 4 6 6M11 7l6 6M12.5 5.5l-6 6 4 4 6-6M8.5 13.5 3 19"/><path d="M14 21h7"/></symbol>
+  <symbol id="i-house" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
+  <symbol id="i-bill" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></symbol>
+  <symbol id="i-flower" viewBox="0 0 24 24"><circle cx="12" cy="9" r="3"/><path d="M12 12v9M9 18c-2 0-3-1-3-3 2 0 3 1 3 3zM15 18c2 0 3-1 3-3-2 0-3 1-3 3z"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14"/><path d="m5 7-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></symbol>
+  <symbol id="i-split" viewBox="0 0 24 24"><path d="M8 3v6a4 4 0 0 0 4 4 4 4 0 0 1 4 4v4M16 3v6a4 4 0 0 1-4 4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 9 5v8l-9 5-9-5V8z"/><path d="m3 8 9 5 9-5M12 13v8"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-dollar" viewBox="0 0 24 24"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.3 3.1-6 7-6s7 2.7 7 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.8 0 5 2 5 4.5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-headset" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="14" width="5" height="6" rx="2"/><rect x="17" y="14" width="5" height="6" rx="2"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></symbol>
+  <symbol id="i-slack" viewBox="0 0 24 24"><path d="M14 4v6M10 14v6M4 10h6M14 14h6"/><circle cx="17" cy="7" r="2"/><circle cx="7" cy="17" r="2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2M9 18l-3-3c1-4 4-9 12-12-3 8-8 11-12 12z"/><circle cx="14.5" cy="9.5" r="1.5"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+</svg>
+
+<nav class="nav">
+  <div class="logo"><i></i>TRANCHI <small>Enterprise</small></div>
+  <a class="res" href="#RESCHEDULE_LINK">Need to reschedule?</a>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="steps">
+      <span class="done">✓ Booked</span>
+      <span class="now">Add to calendar</span>
+      <span>Tour</span>
+      <span>Prep</span>
+      <span>Call</span>
+    </div>
+    <h1>You're booked<span id="nm"></span>.<br><span class="gold">Here's what you'll see.</span></h1>
+    <p class="sub">A quick look at the system we'll walk through on your call.</p>
+
+    <div class="callcard">
+      <div class="ic"><svg class="i"><use href="#i-cal"/></svg></div>
+      <div>
+        <b id="when">Your Enterprise strategy call</b>
+        <span>Your call details and link are in your email and texts.</span>
+      </div>
+    </div>
+
+    <!-- ADD TO CALENDAR -->
+    <div class="addcal" id="addcal">
+      <div class="num">1</div>
+      <div>
+        <div class="eb">Step 1 · Don't miss it</div>
+        <h3>Add the call to your calendar</h3>
+        <p id="calline">Add it now so you don't forget. It takes 5 seconds.</p>
+      </div>
+      <button class="markdone" id="markdone" type="button">Mark done</button>
+      <div class="calbtns" id="calbtns">
+        <a id="c-google" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="8" width="36" height="34" rx="5" fill="#fff"/><path d="M6 13a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5v4H6z" fill="#4285F4"/><path d="M42 36v1a5 5 0 0 1-5 5h-5l10-10z" fill="#EA4335"/><path d="M6 36v1a5 5 0 0 0 5 5h21V36z" fill="#34A853"/><path d="M32 42V32h10z" fill="#FBBC04"/><text x="21" y="33" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="13" fill="#4285F4">31</text></svg>
+          Google Calendar
+        </a>
+        <a id="c-apple" href="#" download="tranchi-enterprise-call.ics">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#F4F1EA" d="M31.6 25.3c0-4.2 3.4-6.2 3.6-6.3-2-2.9-5-3.3-6.1-3.3-2.6-.3-5.1 1.5-6.4 1.5-1.3 0-3.4-1.5-5.5-1.5-2.8.1-5.4 1.7-6.9 4.2-3 5.1-.8 12.7 2.1 16.9 1.4 2 3.1 4.3 5.3 4.2 2.1-.1 2.9-1.4 5.5-1.4s3.3 1.4 5.5 1.3c2.3 0 3.7-2.1 5.1-4.1 1.6-2.3 2.3-4.6 2.3-4.7 0 0-4.4-1.7-4.5-6.8zM27.4 12.9c1.2-1.4 2-3.4 1.7-5.4-1.7.1-3.7 1.1-4.9 2.5-1.1 1.2-2 3.2-1.8 5.2 1.9.1 3.8-1 5-2.3z"/></svg>
+          Apple Calendar
+        </a>
+        <a id="c-outlook" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="18" y="10" width="24" height="28" rx="3" fill="#50A8F0"/><path d="M18 18l12 8 12-8" fill="none" stroke="#fff" stroke-width="2"/><rect x="5" y="13" width="22" height="22" rx="3" fill="#0F62C9"/><ellipse cx="16" cy="24" rx="5.2" ry="6.2" fill="none" stroke="#fff" stroke-width="2.6"/></svg>
+          Outlook
+        </a>
+        <a id="c-yahoo" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="5" width="38" height="38" rx="9" fill="#6001D2"/><text x="22" y="33" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="20" fill="#fff">Y!</text></svg>
+          Yahoo
+        </a>
+      </div>
+      <div class="calnote" id="calnote" hidden>Use the calendar invite in your confirmation email to add this call.</div>
+    </div>
+
+    <!-- LIVE HUB -->
+    <div class="console" role="img" aria-label="Sample Tranchi Enterprise hub with a live map, today's counts and an activity feed">
+      <div class="c-top">
+        <div style="display:flex;align-items:center;gap:14px">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <div class="c-brand"><em>Y</em>Your Company</div>
+        </div>
+        <div class="c-tabs"><span class="on">Hub</span><span>Inbox</span><span>Opportunities</span><span>Buyers</span></div>
+        <span class="live">Live</span>
+      </div>
+      <div class="c-body">
+        <div class="mapbox">
+          <svg viewBox="0 0 600 380" aria-hidden="true">
+            <defs>
+              <radialGradient id="heat1"><stop offset="0" stop-color="#EBCF72" stop-opacity=".55"/><stop offset="1" stop-color="#EBCF72" stop-opacity="0"/></radialGradient>
+              <radialGradient id="heat2"><stop offset="0" stop-color="#C79BFF" stop-opacity=".45"/><stop offset="1" stop-color="#C79BFF" stop-opacity="0"/></radialGradient>
+              <radialGradient id="heat3"><stop offset="0" stop-color="#FF6B6B" stop-opacity=".4"/><stop offset="1" stop-color="#FF6B6B" stop-opacity="0"/></radialGradient>
+              <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="rgba(255,255,255,.045)"/></pattern>
+            </defs>
+            <rect width="600" height="380" fill="url(#grid)"/>
+            <path d="M-10 250 C 90 220, 150 300, 250 270 S 420 180, 610 230" fill="none" stroke="rgba(91,140,255,.22)" stroke-width="16"/>
+            <g stroke="rgba(255,255,255,.09)" stroke-width="3" fill="none">
+              <path d="M0 120 H600"/><path d="M0 330 H600"/><path d="M140 0 V380"/><path d="M380 0 V380"/><path d="M40 0 L 560 380"/>
+            </g>
+            <g stroke="rgba(255,255,255,.05)" stroke-width="1.5" fill="none">
+              <path d="M0 60H600M0 180H600M0 210H600M0 300H600M80 0V380M200 0V380M260 0V380M320 0V380M450 0V380M520 0V380"/>
+            </g>
+            <circle cx="200" cy="150" r="110" fill="url(#heat1)"/>
+            <circle cx="440" cy="110" r="90" fill="url(#heat2)"/>
+            <circle cx="470" cy="300" r="80" fill="url(#heat3)"/>
+            <g id="pins"></g>
+          </svg>
+          <div class="mapfilters"><span class="on">All signals</span><span>2–4 units</span><span>5+ units</span></div>
+          <div class="maplegend"><span><b style="background:#EBCF72"></b>Foreclosure</span><span><b style="background:#C79BFF"></b>Probate</span><span><b style="background:#FF6B6B"></b>Tax / bills</span><span><b style="background:#5B8CFF"></b>Violations</span></div>
+        </div>
+        <div class="side">
+          <h4>Today in your market</h4>
+          <div class="kpis">
+            <div><b id="k1">37</b><span>New signals</span></div>
+            <div><b id="k2">21</b><span>Researched</span></div>
+            <div><b id="k3">6</b><span>Sellers replied</span></div>
+          </div>
+          <h4>Activity</h4>
+          <div class="feed" id="feed"></div>
+        </div>
+      </div>
+    </div>
+    <p class="sample">Sample screen with sample data. Your hub shows your own market.</p>
+  </header>
+
+  <!-- TOUR -->
+  <section id="tour">
+    <div class="center">
+      <div class="label"><svg class="i" style="width:16px;height:16px"><use href="#i-play"/></svg>Step 2 · The tour</div>
+      <h2>How one lead becomes a deal.</h2>
+      <p class="lead">Tap through the four screens you'll see live on the call.</p>
+    </div>
+    <div class="tour-tabs" role="tablist">
+      <button class="on" data-p="p1" role="tab"><svg class="i"><use href="#i-map"/></svg>1. Find</button>
+      <button data-p="p2" role="tab"><svg class="i"><use href="#i-search"/></svg>2. Research</button>
+      <button data-p="p3" role="tab"><svg class="i"><use href="#i-chat"/></svg>3. Reach</button>
+      <button data-p="p4" role="tab"><svg class="i"><use href="#i-star"/></svg>4. Deliver</button>
+    </div>
+
+    <!-- 1 FIND -->
+    <div class="panel on" id="p1">
+      <div>
+        <h3>New distress, every day.</h3>
+        <p>Your hub watches public records in your zip codes and flags owners who just hit trouble.</p>
+        <ul>
+          <li><svg class="i"><use href="#i-check"/></svg>Foreclosures the day they're filed</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Filter by your buy box and unit count</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Ask the hub questions in plain English</li>
+        </ul>
+      </div>
+      <div class="screen">
+        <div class="hd"><span>Hub · Ask anything</span><span class="live">Live</span></div>
+        <div class="chat">
+          <div class="bub me">How many foreclosures were filed in my zip codes this week?</div>
+          <div class="bub">14 new filings in your 9 zip codes. 6 have strong equity. Want me to show those first?</div>
+          <div class="bub me">Yes, only 3 bed and up.</div>
+          <div class="typing"><i></i><i></i><i></i></div>
+        </div>
+        <div class="seq" style="margin-top:12px"><span class="done">Foreclosure</span><span class="done">Equity 40%+</span><span class="done">3+ bed</span><span>Your zips</span></div>
+      </div>
+    </div>
+
+    <!-- 2 RESEARCH -->
+    <div class="panel" id="p2">
+      <div>
+        <h3>Checked before it reaches you.</h3>
+        <p>This isn't a raw list. Each lead is researched against public records first.</p>
+        <ul>
+          <li><svg class="i"><use href="#i-check"/></svg>Reads the loan records to filter out owners who are upside down</li>
+          <li><svg class="i"><use href="#i-check"/></svg>On probate, checks who's on the deed</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Watches bankruptcy cases for dismissals</li>
+        </ul>
+      </div>
+      <div class="screen lead-card">
+        <div class="hd"><span>Lead research</span><span class="mono">5 public records</span></div>
+        <div class="addr">14•• Maple Ave</div>
+        <div class="meta">3 bed · 2 bath · 1,480 sq ft · owned 19 years</div>
+        <div class="checks">
+          <div><span><svg class="i" style="color:var(--green);width:16px;height:16px"><use href="#i-check"/></svg>Foreclosure filed 6 days ago</span><em class="st live2">LIVE</em></div>
+          <div><span><svg class="i" style="color:var(--green);width:16px;height:16px"><use href="#i-check"/></svg>Equity check passed</span><em class="st live2">LIVE</em></div>
+          <div><span><svg class="i" style="color:var(--green);width:16px;height:16px"><use href="#i-check"/></svg>Single owner on deed</span><em class="st part">PARTIAL</em></div>
+          <div><span><svg class="i" style="color:var(--green);width:16px;height:16px"><use href="#i-check"/></svg>Est. value $210K–$235K</span><em class="st est">ESTIMATED</em></div>
+        </div>
+        <div class="meter"><div class="lbl"><span>Motivation score</span><b class="mono" style="color:var(--gold-2)">8 / 10</b></div><div class="bar"><i data-w="80%"></i></div></div>
+      </div>
+    </div>
+
+    <!-- 3 REACH -->
+    <div class="panel" id="p3">
+      <div>
+        <h3>Outreach under your name.</h3>
+        <p>Messages go out from your company, not Tranchi. The AI follows up so no lead goes cold.</p>
+        <ul>
+          <li><svg class="i"><use href="#i-check"/></svg>Different message for each type of distress</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Follow-up for 14 days until the owner replies</li>
+          <li><svg class="i"><use href="#i-check"/></svg>200+ outreach a day, set to your volume</li>
+        </ul>
+      </div>
+      <div class="screen">
+        <div class="hd"><span>Inbox · Your Company</span><span class="mono">Day 4 of 14</span></div>
+        <div class="chat">
+          <div class="who"><span>To: owner, 14•• Maple Ave</span><span>Sent 9:14 AM</span></div>
+          <div class="bub me">Hi, this is Alex with Your Company. We buy homes in your area and can close on your timeline. Would you consider an offer on your house on Maple? Reply STOP to opt out.</div>
+          <div class="bub">Maybe. The roof needs work. What would you pay?</div>
+          <div class="bub me">Thanks for getting back to me. A few quick questions so we can give you a fair number…</div>
+        </div>
+        <div class="seq"><span class="done">Day 1</span><span class="done">Day 2</span><span class="done">Day 4</span><span>Day 6</span><span>Day 8</span><span>…</span><span>Day 14</span></div>
+      </div>
+    </div>
+
+    <!-- 4 DELIVER -->
+    <div class="panel" id="p4">
+      <div>
+        <h3>You only see sellers who replied.</h3>
+        <p>Interested owners land in your Opportunities tab. You decide go or pass, and your buyers are already lined up.</p>
+        <ul>
+          <li><svg class="i"><use href="#i-check"/></svg>Seller's answers on condition and timeline</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Cash buyers who bought in your area recently</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Everything tracked in your built-in CRM</li>
+        </ul>
+      </div>
+      <div class="screen">
+        <div class="hd"><span>Opportunities</span><span class="live">New</span></div>
+        <div class="opp">
+          <div class="k">Ready for you</div>
+          <h5>14•• Maple Ave · 3/2</h5>
+          <div style="font-size:12px;color:var(--muted)">Foreclosure · wants to sell in 30–45 days</div>
+          <div class="grid">
+            <div><b>$150K</b><span>Seller asking</span></div>
+            <div><b>$225K</b><span>Est. value</span></div>
+            <div><b>Roof</b><span>Main repair</span></div>
+            <div><b>8/10</b><span>Motivation</span></div>
+          </div>
+          <div class="go"><span>Go</span><span>Pass</span></div>
+        </div>
+        <div class="buyers"><div class="av"><i></i><i></i><i></i></div>12 cash buyers bought near here in the last 12 months</div>
+      </div>
+    </div>
+    <p class="sample">Sample screens with sample data, for illustration.</p>
+  </section>
+
+  <!-- SIGNALS -->
+  <section style="padding-top:16px">
+    <div class="center">
+      <div class="label">What we track</div>
+      <h2>9 signals an owner may need to sell.</h2>
+      <p class="lead">Set to your market. You pick which ones matter to you.</p>
+    </div>
+    <div class="signals">
+      <div class="sig"><div class="ic"><svg class="i"><use href="#i-gavel"/></svg></div><div><b>Sheriff &amp; trustee sales</b><span>Equity checked first</span></div></div>
+      <div class="sig"><div class="ic"><svg class="i"><use href="#i-house"/></svg></div><div><b>Foreclosure started</b><span>Caught at the first filing</span></div></div>
+      <div class="sig"><div class="ic"><svg class="i"><use href="#i-bill"/></svg></div><div><b>Unpaid bills &amp; taxes</b><span>Water, sewer, property tax</span></div></div>
+      <div class="sig"><div class="ic"><svg class="i"><use href="#i-flower"/></svg></div><div><b>Owner passed away</b><span>Probate and heirs</span></div></div>
+      <div class="sig"><div class="ic"><svg class="i"><use href="#i-scale"/></svg></div><div><b>Bankruptcy</b><span>Watched for dismissals</span></div></div>
+      <div class="sig"><div class="ic"><svg class="i"><use href="#i-alert"/></svg></div><div><b>Code violations</b><span>City records</span></div></div>
+      <div class="sig"><div class="ic"><svg class="i"><use href="#i-split"/></svg></div><div><b>Divorce</b><span>Court filings</span></div></div>
+      <div class="sig"><div class="ic"><svg class="i"><use href="#i-clock"/></svg></div><div><b>Owned a long time</b><span>High equity, older owners</span></div></div>
+      <div class="sig"><div class="ic"><svg class="i"><use href="#i-key"/></svg></div><div><b>Tired landlords</b><span>Rentals with problems</span></div></div>
+    </div>
+  </section>
+
+  <!-- PREP -->
+  <section id="prep">
+    <div class="narrow">
+      <div class="label"><svg class="i" style="width:16px;height:16px"><use href="#i-check"/></svg>Step 3 · Prep</div>
+      <h2>Bring these five things.</h2>
+      <p class="lead">Two minutes now means we can show you your market, not a generic demo.</p>
+      <ul class="check" id="checklist">
+        <li><label><div class="ic"><svg class="i"><use href="#i-pin"/></svg></div><div><b>Markets &amp; zip codes</b><span>Where you buy, and where you want to grow</span></div><input type="checkbox" data-k="zips" aria-label="Markets and zip codes ready"></label></li>
+        <li><label><div class="ic"><svg class="i"><use href="#i-box"/></svg></div><div><b>Your buy box</b><span>Property type, price range, units</span></div><input type="checkbox" data-k="box" aria-label="Buy box ready"></label></li>
+        <li><label><div class="ic"><svg class="i"><use href="#i-chart"/></svg></div><div><b>Deals per month</b><span>How many now, and how you find them</span></div><input type="checkbox" data-k="deals" aria-label="Deals per month ready"></label></li>
+        <li><label><div class="ic"><svg class="i"><use href="#i-dollar"/></svg></div><div><b>Lead spend</b><span>Lists, dialers, VAs, ads and mail</span></div><input type="checkbox" data-k="spend" aria-label="Lead spend ready"></label></li>
+        <li><label><div class="ic"><svg class="i"><use href="#i-users"/></svg></div><div><b>Everyone who decides</b><span>If you have a partner, bring them to the call</span></div><input type="checkbox" data-k="who" aria-label="Decision makers invited"></label></li>
+      </ul>
+      <div class="prog"><div class="bar"><i id="pbar"></i></div><span><b id="done">0</b> of 5 ready</span></div>
+      <div class="tip"><svg class="i"><use href="#i-send"/></svg><div><b>Tip:</b> reply to your confirmation text with your zip codes. We'll have your market ready to show on the call.</div></div>
+    </div>
+  </section>
+
+  <!-- CALL FLOW -->
+  <section style="padding-top:8px">
+    <div class="center">
+      <div class="label">Step 4 · The call</div>
+      <h2>What happens on the call.</h2>
+      <p class="lead">No pressure. You'll leave knowing if this fits your business.</p>
+    </div>
+    <div class="flow">
+      <div><div class="top"><div class="ic"><svg class="i"><use href="#i-target"/></svg></div><span class="n">01</span></div><h3>Your business</h3><p>Your deals, your market, and what's slowing you down.</p></div>
+      <div><div class="top"><div class="ic"><svg class="i"><use href="#i-map"/></svg></div><span class="n">02</span></div><h3>Live demo</h3><p>The hub, the research on each lead, and the inbox.</p></div>
+      <div><div class="top"><div class="ic"><svg class="i"><use href="#i-rocket"/></svg></div><span class="n">03</span></div><h3>Your plan</h3><p>Volume, launch timeline and one clear price for your market.</p></div>
+    </div>
+  </section>
+
+  <!-- SUPPORT -->
+  <section style="padding-top:8px">
+    <div class="center">
+      <div class="label">Your team</div>
+      <h2>Real people behind your build.</h2>
+      <p class="lead">Live in about 10 to 14 business days after setup.</p>
+    </div>
+    <div class="team">
+      <div><div class="ic"><svg class="i"><use href="#i-headset"/></svg></div><b>Account manager</b><span>Your main point of contact</span></div>
+      <div><div class="ic"><svg class="i"><use href="#i-code"/></svg></div><b>Dedicated engineer</b><span>Builds and tunes your system</span></div>
+      <div><div class="ic"><svg class="i"><use href="#i-slack"/></svg></div><b>Shared Slack</b><span>With our co-founders and tech team</span></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:8px">
+    <div class="narrow">
+      <div class="label">Before you call</div>
+      <h2>Questions investors ask us.</h2>
+      <p class="lead">Short answers now. We'll go deeper on the call.</p>
+      <div class="faq">
+        <details open>
+          <summary><span class="q"><svg class="i" style="width:16px;height:16px"><use href="#i-search"/></svg></span>How is this different from buying lists?</summary>
+          <div class="a"><p>A list gives you the same names everyone else is calling. Tranchi watches public records in your zip codes every day, checks each lead for equity and ownership, and reaches out before it shows up on a list.</p></div>
+        </details>
+        <details>
+          <summary><span class="q"><svg class="i" style="width:16px;height:16px"><use href="#i-dollar"/></svg></span>What does it cost?</summary>
+          <div class="a"><p>Enterprise is a monthly plan. The price depends on your market and the volume you want. You'll get one clear price on the call.</p><p>Every plan starts with a 90-day minimum, then goes month to month.</p></div>
+        </details>
+        <details>
+          <summary><span class="q"><svg class="i" style="width:16px;height:16px"><use href="#i-rocket"/></svg></span>How fast can it go live?</summary>
+          <div class="a"><p>About 10 to 14 business days after we have your setup details: your markets, buy box and branding.</p></div>
+        </details>
+        <details>
+          <summary><span class="q"><svg class="i" style="width:16px;height:16px"><use href="#i-shield"/></svg></span>Who owns the leads?</summary>
+          <div class="a"><p>You do. Your leads and CRM data are yours and aren't shared with other clients. You can export them anytime.</p></div>
+        </details>
+        <details>
+          <summary><span class="q"><svg class="i" style="width:16px;height:16px"><use href="#i-send"/></svg></span>Who sends the messages?</summary>
+          <div class="a"><p>Your company does. Outreach goes out under your business name, so sellers never see Tranchi. You register your own texting brand, and we walk you through it during setup.</p></div>
+        </details>
+        <details>
+          <summary><span class="q"><svg class="i" style="width:16px;height:16px"><use href="#i-target"/></svg></span>Is it right for me?</summary>
+          <div class="a">
+            <div class="fit">
+              <div><h4>A good fit</h4><ul><li>You already close deals</li><li>You pay for lists, dialers or VAs</li><li>You or your team can work 10+ leads a month</li></ul></div>
+              <div><h4>Not a fit yet</h4><ul class="no"><li>You haven't done a deal yet</li><li>You don't have time to follow up</li></ul></div>
+            </div>
+            <p style="margin-top:12px">New to investing? Tell us on the call. We'll point you to the right program.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <div class="trust">
+    <span><svg class="i" style="color:var(--gold-2);width:16px;height:16px"><use href="#i-star"/></svg><b>4.6</b> on Google</span>
+    <span><svg class="i" style="color:var(--gold-2);width:16px;height:16px"><use href="#i-shield"/></svg><b>A+</b> BBB rating</span>
+  </div>
+
+  <!-- END -->
+  <div class="end">
+    <h2 style="position:relative">See you on the call.</h2>
+    <p class="lead" style="margin:0 auto;position:relative">Can't make it? Pick a new time so your spot goes to someone else.</p>
+    <div class="row2">
+      <a class="btn" href="#prep">Finish my prep</a>
+      <a class="btn ghost" href="#RESCHEDULE_LINK">Reschedule</a>
+    </div>
+    <p class="fine">Screens shown are samples with sample data. Tranchi doesn't guarantee deals, leads or income. Results depend on your market, your follow-up and your experience.</p>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  // Personalize: ?first_name=Danny&when=Tue, Dec 22 at 2:00 PM ET
+  var q = new URLSearchParams(location.search);
+  var n = (q.get('first_name') || q.get('name') || '').trim().split(' ')[0];
+  if (n) document.getElementById('nm').textContent = ', ' + n.slice(0, 30);
+  var w = (q.get('when') || '').trim();
+
+  // Add to calendar. Needs ?start=<ISO time, e.g. 2026-12-22T14:00:00-05:00>; optional &dur=<minutes>&link=<meeting URL>
+  var start = new Date(q.get('start') || ''), ok = !isNaN(start.getTime());
+  var dur = Math.min(Math.max(parseInt(q.get('dur'), 10) || 45, 15), 180);
+  var link = (q.get('link') || '').trim();
+  if (!/^https:\/\//i.test(link)) link = '';
+  if (ok) {
+    var end = new Date(start.getTime() + dur * 60000);
+    var title = 'Tranchi Enterprise Strategy Call';
+    var details = 'Your Tranchi Enterprise strategy call.' + (link ? '\nJoin: ' + link : '\nThe join link is in your confirmation email.') + '\n\nBring: your zip codes, buy box, deals per month, monthly lead spend, and anyone who decides with you.';
+    var z = function(d){ return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); };
+    var e = encodeURIComponent;
+    document.getElementById('c-google').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + e(title) + '&dates=' + z(start) + '/' + z(end) + '&details=' + e(details) + (link ? '&location=' + e(link) : '');
+    document.getElementById('c-outlook').href = 'https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent&subject=' + e(title) + '&startdt=' + e(start.toISOString()) + '&enddt=' + e(end.toISOString()) + '&body=' + e(details) + (link ? '&location=' + e(link) : '');
+    document.getElementById('c-yahoo').href = 'https://calendar.yahoo.com/?v=60&title=' + e(title) + '&st=' + z(start) + '&et=' + z(end) + '&desc=' + e(details) + (link ? '&in_loc=' + e(link) : '');
+    var esc = function(s){ return s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n'); };
+    var ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Tranchi//Enterprise Call//EN','BEGIN:VEVENT','UID:' + z(start) + '-ent@tranchi.ai','DTSTAMP:' + z(new Date()),'DTSTART:' + z(start),'DTEND:' + z(end),'SUMMARY:' + esc(title),'DESCRIPTION:' + esc(details),(link ? 'LOCATION:' + esc(link) : 'LOCATION:See confirmation email'),'BEGIN:VALARM','TRIGGER:-PT30M','ACTION:DISPLAY','DESCRIPTION:Tranchi call in 30 minutes','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    document.getElementById('c-apple').href = 'data:text/calendar;charset=utf-8,' + e(ics);
+    var day = start.toLocaleDateString('en-US', {weekday:'long', month:'short', day:'numeric'});
+    var time = start.toLocaleTimeString('en-US', {hour:'numeric', minute:'2-digit', timeZoneName:'short'});
+    var line = document.getElementById('calline');
+    line.textContent = '';
+    line.append('Your Enterprise strategy call is on ');
+    var b1 = document.createElement('b'); b1.textContent = day; line.append(b1, ' at ');
+    var b2 = document.createElement('b'); b2.textContent = time; line.append(b2, '. Add it now so you don\'t forget. It takes 5 seconds.');
+    if (!w) w = day + ' at ' + time;
+  } else {
+    document.getElementById('calbtns').classList.add('off');
+    document.getElementById('calnote').hidden = false;
+  }
+  if (w) document.getElementById('when').textContent = w.slice(0, 80);
+
+  var md = document.getElementById('markdone');
+  function setDone(v){ md.classList.toggle('done', v); md.textContent = v ? '✓ Done' : 'Mark done'; }
+  try { setDone(localStorage.getItem('ent-ty-cal') === '1'); } catch(err){}
+  md.addEventListener('click', function(){ var v = !md.classList.contains('done'); setDone(v); try { localStorage.setItem('ent-ty-cal', v ? '1' : '0'); } catch(err){} });
+  ['c-google','c-apple','c-outlook','c-yahoo'].forEach(function(id){ document.getElementById(id).addEventListener('click', function(){ setDone(true); try { localStorage.setItem('ent-ty-cal','1'); } catch(err){} }); });
+
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Map pins (sample)
+  var NS = 'http://www.w3.org/2000/svg', g = document.getElementById('pins');
+  var pins = [[170,130,'#EBCF72'],[230,170,'#EBCF72'],[200,95,'#EBCF72'],[150,190,'#5B8CFF'],[430,100,'#C79BFF'],[470,135,'#C79BFF'],[410,70,'#EBCF72'],[460,290,'#FF6B6B'],[500,320,'#FF6B6B'],[430,330,'#5B8CFF'],[300,210,'#EBCF72'],[90,300,'#5B8CFF'],[540,200,'#C79BFF'],[260,60,'#FF6B6B'],[350,140,'#EBCF72']];
+  pins.forEach(function(p, i){
+    var ring = document.createElementNS(NS,'circle');
+    ring.setAttribute('cx',p[0]); ring.setAttribute('cy',p[1]); ring.setAttribute('r',7);
+    ring.setAttribute('fill','none'); ring.setAttribute('stroke',p[2]); ring.setAttribute('stroke-width',2);
+    ring.setAttribute('class','pulse'); ring.style.animationDelay = (i*0.37 % 2.4) + 's';
+    var dot = document.createElementNS(NS,'circle');
+    dot.setAttribute('cx',p[0]); dot.setAttribute('cy',p[1]); dot.setAttribute('r',5);
+    dot.setAttribute('fill',p[2]); dot.setAttribute('stroke','#0C1322'); dot.setAttribute('stroke-width',2);
+    g.appendChild(ring); g.appendChild(dot);
+  });
+
+  // Activity feed (sample, rotates)
+  var events = [
+    ['s','Signal','Foreclosure filed · 3/2 on Maple Ave'],
+    ['r','Research','Equity check passed · 5 records'],
+    ['k','Outreach','Text sent under Your Company'],
+    ['o','Reply','Owner replied: "What would you pay?"'],
+    ['s','Signal','Probate opened · single owner'],
+    ['r','Research','Bankruptcy dismissed · back in play'],
+    ['k','Follow-up','Day 4 follow-up sent'],
+    ['o','Opportunity','Seller wants to close in 30 days'],
+    ['s','Signal','Water shut-off notice · duplex'],
+    ['r','Research','Owned 22 years · high equity']
+  ];
+  var feed = document.getElementById('feed'), idx = 0, mins = 2;
+  function add(){
+    var e = events[idx % events.length]; idx++;
+    var row = document.createElement('div'); row.className = 'row';
+    var t = document.createElement('span'); t.className = 't'; t.textContent = 'now';
+    var tg = document.createElement('span'); tg.className = 'tag ' + e[0]; tg.textContent = e[1];
+    var m = document.createElement('span'); m.className = 'm'; m.textContent = e[2];
+    row.appendChild(t); row.appendChild(tg); row.appendChild(m);
+    feed.querySelectorAll('.t').forEach(function(x, i){ x.textContent = (i + 1) * 2 + 'm'; });
+    feed.insertBefore(row, feed.firstChild);
+    while (feed.children.length > 5) feed.removeChild(feed.lastChild);
+  }
+  for (var i = 0; i < 5; i++) add();
+  var k = {k1:37,k2:21,k3:6};
+  if (!still) setInterval(function(){
+    add();
+    var e = events[(idx - 1) % events.length][0];
+    if (e === 's') k.k1++; else if (e === 'r') k.k2++; else if (e === 'o') k.k3++;
+    for (var key in k) document.getElementById(key).textContent = k[key];
+  }, 2800);
+
+  // Tour tabs
+  var tabs = document.querySelectorAll('.tour-tabs button');
+  function show(id){
+    tabs.forEach(function(b){ var on = b.dataset.p === id; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+    document.querySelectorAll('.panel').forEach(function(p){ p.classList.toggle('on', p.id === id); });
+    var bar = document.querySelector('#' + id + ' .meter .bar i');
+    if (bar) { bar.style.width = '0'; setTimeout(function(){ bar.style.width = bar.dataset.w; }, 60); }
+  }
+  tabs.forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.p); stopAuto(); }); });
+  var order = ['p1','p2','p3','p4'], cur = 0, auto = null;
+  function stopAuto(){ if (auto) { clearInterval(auto); auto = null; } }
+  if (!still && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function(en){
+      en.forEach(function(x){
+        if (x.isIntersecting && !auto && cur < 3) auto = setInterval(function(){ cur++; show(order[cur]); if (cur >= 3) stopAuto(); }, 6000);
+        else if (!x.isIntersecting) stopAuto();
+      });
+    }, {threshold:.5}).observe(document.getElementById('tour'));
+  }
+
+  // Prep checklist
+  var boxes = document.querySelectorAll('#checklist input'), out = document.getElementById('done'), pbar = document.getElementById('pbar');
+  function load(key){ try { return localStorage.getItem('ent-ty-' + key) === '1'; } catch(e){ return false; } }
+  function save(key, v){ try { localStorage.setItem('ent-ty-' + key, v ? '1' : '0'); } catch(e){} }
+  function count(){ var c = 0; boxes.forEach(function(b){ if (b.checked) c++; }); out.textContent = c; pbar.style.width = (c / 5 * 100) + '%'; }
+  boxes.forEach(function(b){ b.checked = load(b.dataset.k); b.addEventListener('change', function(){ save(b.dataset.k, b.checked); count(); }); });
+  count();
+})();
+</script>
+</body>
+</html>
